@@ -10,31 +10,31 @@ This document is the human-readable reference for all Airtable tables and fields
 
 ## Table Index
 
-| # | Table | ID | Purpose |
-|---|-------|----|---------|
-| 1 | [Books](#1-books) | `tblk9Oj6KaAtfF92G` | One record per book — ISBN input, metadata output |
-| 2 | [Sync](#2-sync) | `tblviG3EsJXcJmxMH` | Sync trigger table (button automation) |
+| # | Table | Purpose |
+|---|-------|---------|
+| 1 | [Books](#1-books) | One record per book — ISBN input, metadata output |
+| 2 | [Sync](#2-sync) | Sync trigger table (button automation) |
 
 ---
 
 ## 1. Books
 
-One record per book. The script reads records from the **"Books Update"** view (filtered by `Status`), enriches them via Google Books / Open Library, and writes all fields back in a single PATCH.
+One record per book. The script reads records from the **"Books Update"** view, enriches them via Google Books / Open Library, and writes all fields back in a single PATCH.
 
-| Field | ID | Type | Written by | Notes |
-|-------|----|------|------------|-------|
-| Title | `fldipZoRu8DOquDY3` | singleLineText | script | **Primary field** |
-| ISBN | `fldL6SfbbEpNUhSvv` | singleLineText | user | Input — never overwritten by script |
-| Author | `fldt3KD2pnCiAStPt` | multipleSelects | script | All authors from API as array |
-| Description | `fldZR45LnXDX7vaHK` | richText | script | Plain text from API |
-| Publisher | `fld9937QBPMGJyYAY` | multipleSelects | script | Wrapped as single-item array |
-| Published Date | `fldMoEd0ErJhVm1YG` | date | script | Normalised to `YYYY-MM-DD` |
-| Page Count | `fldafLo5klX0fdOgn` | number | script | |
-| Rating | `fld7s5n2kzx5B41rW` | rating (1–5) | script | `Math.round(averageRating)`, clamped 1–5 |
-| Maturity | `fldDM8icNmRih2wr1` | checkbox | script | `true` if API returns `"MATURE"` |
-| Covers | `fld6uiqPAKinDgKnG` | multipleAttachments | script | Thumbnail URL from API |
-| Created | `fldawnRsigOq7AZFF` | createdTime | Airtable | Auto — never write to this |
-| Status | `fldDUGF0XKizLKHSz` | singleSelect | script | Set to `"Synced"` after successful update |
+| Field | Type | Written by | Notes |
+|-------|------|------------|-------|
+| Title | singleLineText | script | **Primary field** |
+| ISBN | singleLineText | user | Input — never overwritten by script |
+| Author | multipleSelects | script | All authors from API |
+| Description | richText | script | Plain text from API |
+| Publisher | multipleSelects | script | |
+| Published Date | date | script | Normalised to `YYYY-MM-DD` |
+| Page Count | number | script | |
+| Rating | rating (1–5) | script | `Math.round(averageRating)`, clamped 1–5 |
+| Maturity | checkbox | script | `true` if API returns `"MATURE"` |
+| Covers | multipleAttachments | script | Thumbnail URL from API |
+| Created | createdTime | Airtable | Auto — never write to this |
+| Status | singleSelect | script | Set to `"Synced"` after successful update |
 
 ### Status field values
 
@@ -45,7 +45,7 @@ One record per book. The script reads records from the **"Books Update"** view (
 
 ### "Books Update" view
 
-The script only processes records visible in this view. Configure the view in Airtable to filter for records where `Status` is empty (or any value you want to re-sync).
+The script only processes records visible in this view. Configure it in Airtable to filter for records where `Status` is empty (or any value you want to re-sync).
 
 ---
 
@@ -53,10 +53,10 @@ The script only processes records visible in this view. Configure the view in Ai
 
 Trigger table for manual sync runs. Contains a button field that can invoke an automation or webhook. **Not touched by the script.**
 
-| Field | ID | Type | Notes |
-|-------|----|------|-------|
-| Sync Type | `fldAcbDA2MgzdEkvW` | singleLineText | **Primary field** |
-| Buttons | `fldk0hqwY8XTJtpex` | button | Airtable automation trigger |
+| Field | Type | Notes |
+|-------|------|-------|
+| Sync Type | singleLineText | **Primary field** |
+| Buttons | button | Airtable automation trigger |
 
 ---
 
