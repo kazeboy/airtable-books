@@ -1,0 +1,23 @@
+# Environment & secrets — never commit
+.env
+.env.local
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# Lock files (commit these if working in a team, ignore if solo)
+package-lock.json
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/

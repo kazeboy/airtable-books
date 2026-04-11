@@ -1,0 +1,16 @@
+{
+  "name": "airtable-books",
+  "version": "1.0.0",
+  "description": "Syncs book metadata from Google Books API into an Airtable book library using ISBN lookup.",
+  "type": "module",
+  "main": "scripts/update-books.mjs",
+  "scripts": {
+    "start": "node scripts/update-books.mjs"
+  },
+  "keywords": ["airtable", "books", "isbn", "google-books"],
+  "author": "Kazeboy",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
