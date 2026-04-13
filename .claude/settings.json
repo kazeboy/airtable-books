@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(node_modules/**)",
+      "Read(.pnpm-store/**)",
+      "Read(.npm/**)",
+      "Read(.yarn/**)",
+      "Read(vendor/**)",
+      "Read(venv/**)",
+      "Read(.venv/**)",
+      "Read(__pycache__/**)",
+      "Read(dist/**)",
+      "Read(build/**)",
+      "Read(.next/**)",
+      "Read(.nuxt/**)",
+      "Read(out/**)",
+      "Read(target/**)",
+      "Read(.parcel-cache/**)",
+      "Read(.turbo/**)",
+      "Read(.output/**)",
+      "Read(logs/**)",
+      "Read(.cache/**)",
+      "Read(tmp/**)",
+      "Read(temp/**)",
+      "Read(coverage/**)",
+      "Read(.nyc_output/**)",
+      "Read(htmlcov/**)",
+      "Read(.git/**)",
+      "Read(.env)",
+      "Read(.env.local)",
+      "Read(.env.*.local)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Read(secrets/**)",
+      "Read(data/raw/**)",
+      "Read(data/exports/**)"
+    ]
+  }
+}
