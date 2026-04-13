@@ -11,6 +11,14 @@
 
 ---
 
+## Imported Context
+
+@context/architecture.md
+@context/conventions.md
+@context/product.md
+
+---
+
 ## Non-Negotiables
 
 - Never read or modify `.env` — secrets live there
@@ -63,8 +71,8 @@ node scripts/update-books.mjs
 - Architecture & data flow → `context/architecture.md`
 - Naming & code style → `context/conventions.md`
 - Product goals → `context/product.md`
-- Add a new metadata field → `skills/add-field.md`
-- Add a new data source → `prompts/scripts/add-data-source.md`
+- Add a new metadata field → `/add-field`
+- Add a new data source → `prompts/backend/add-data-source.md`
 
 ---
 
@@ -85,4 +93,13 @@ node scripts/update-books.mjs
 
 ---
 
-*Last updated: 2026-04-11*
+## Available Skills
+
+Invoke with `/skill-name` or describe the task and Claude will load the right one:
+
+- `/add-field` — add a new metadata field to the sync pipeline
+- `/debug-issue` — diagnose and fix a bug in the sync script systematically
+
+---
+
+*Last updated: 2026-04-13*

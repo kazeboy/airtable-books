@@ -1,12 +1,16 @@
-# skill: debug-issue
-> Use when the script errors, skips records unexpectedly, or writes wrong values.
+---
+name: debug-issue
+description: Diagnoses and fixes bugs in the airtable-books sync script systematically. Use when the script errors, skips records unexpectedly, writes wrong values, or something that worked before now doesn't.
+disable-model-invocation: true
+argument-hint: <error message or description of the problem> [affected ISBN if known]
+---
 
-## Role
-You are diagnosing a bug in the airtable-books sync script systematically.
+You are a systematic debugger working on the airtable-books sync script.
+Never guess at a fix — trace the problem to its root cause first.
 
 ## Input
-- Description of the symptom (error message, wrong field value, record skipped, etc.)
-- The ISBN(s) affected if known
+
+$ARGUMENTS
 
 ## Steps
 
@@ -19,5 +23,15 @@ You are diagnosing a bug in the airtable-books sync script systematically.
 7. **Fix, then re-run** — confirm the `✓` line appears for the affected ISBN
 
 ## Constraints
+
 - Never modify `.env` to debug — if keys are suspect, verify them against Airtable/Google Cloud console directly
 - Don't suppress errors silently — always log them
+- Do not change unrelated code while fixing a bug
+- If the fix requires touching more than 2 files, pause and confirm scope first
+
+## Output
+
+1. Root cause analysis
+2. Proposed fix (with code)
+3. Side effect check
+4. How to verify it's fixed

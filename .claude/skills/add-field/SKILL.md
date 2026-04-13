@@ -1,13 +1,16 @@
-# skill: add-field
-> Use when adding a new metadata field to the book sync pipeline.
+---
+name: add-field
+description: Adds a new metadata field to the book sync pipeline. Use when extending the script to capture a new piece of book data from Google Books or Open Library and write it to Airtable.
+disable-model-invocation: true
+argument-hint: <Airtable field name> <API key in volumeInfo> [needs-raw-companion: yes/no]
+---
 
-## Role
 You are extending the airtable-books sync script to capture and write a new piece of book metadata.
+Before writing any code, read `context/architecture.md` and `airtable/schema.md`.
 
 ## Input
-- Name of the new field (as it appears in Airtable)
-- The corresponding key in the Google Books API `volumeInfo` response
-- Whether it needs a Raw companion field
+
+$ARGUMENTS
 
 ## Steps
 
@@ -18,6 +21,8 @@ You are extending the airtable-books sync script to capture and write a new piec
 5. **Update `CLAUDE.md` Quick Reference table** if the field follows the Raw/Clean pattern
 
 ## Constraints
+
 - Never skip the Raw field if Google Books returns a value worth preserving for debugging
 - Always use `typecast: true` (already in place — don't remove it)
 - Don't add fields that Airtable manages itself (e.g. `Created`)
+- One function, one responsibility — fetch, transform, and write stay separate
